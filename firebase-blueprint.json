@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile, completed tutorial steps, and preferences scoped to the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown inside their account menu.",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Private user email address (owner-only read).",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL from Google Auth.",
+          "maxLength": 500
+        },
+        "completedStepIds": {
+          "type": "array",
+          "description": "Bounded list of completed tutorial step IDs (max 120)."
+        },
+        "activeLanguageId": {
+          "type": "string",
+          "description": "Last active programming language ID.",
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "bookmarkedLanguages": {
+          "type": "array",
+          "description": "Bounded list of bookmarked language IDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set once on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every write."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "completedStepIds",
+        "activeLanguageId",
+        "bookmarkedLanguages",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CodeSnippet": {
+      "title": "CodeSnippet",
+      "description": "A saved Live Editor workspace snippet belonging strictly to a single learner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching parent userId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short learner-chosen snippet title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["web", "sandbox"],
+          "description": "Editor mode for this snippet."
+        },
+        "languageId": {
+          "type": "string",
+          "description": "Language ID for sandbox snippets or primary language.",
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "html": {
+          "type": "string",
+          "description": "Saved HTML buffer.",
+          "maxLength": 20000
+        },
+        "css": {
+          "type": "string",
+          "description": "Saved CSS buffer.",
+          "maxLength": 20000
+        },
+        "js": {
+          "type": "string",
+          "description": "Saved JavaScript buffer.",
+          "maxLength": 20000
+        },
+        "sandboxCode": {
+          "type": "string",
+          "description": "Saved non-web sandbox code buffer.",
+          "maxLength": 20000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set once on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every save."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "mode",
+        "languageId",
+        "html",
+        "css",
+        "js",
+        "sandboxCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile, progress, and bookmarks (strictly owner-only)."
+    },
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/CodeSnippet" },
+      "description": "Private saved code snippets subcollection scoped to its owner."
+    }
+  }
+}

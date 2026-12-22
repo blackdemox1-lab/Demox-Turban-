@@ -1,0 +1,8 @@
+{
+  "name": "DEMOX TURBAN",
+  "description": "Learn computer programming languages with interactive step-by-step tutorials, a guide on how to view and inspect code, and a live preview code editor. Founded by Mbuusi Peter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
